@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title or "VulnBank (Training App)" }}</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; background: #0b1220; color: #e6eefc; }
+      a { color: #9cc2ff; text-decoration: none; }
+      .container { max-width: 980px; margin: 0 auto; padding: 24px; }
+      .card { background: #121a2b; border: 1px solid #1f2a44; border-radius: 12px; padding: 18px; margin: 14px 0; }
+      .nav { display: flex; gap: 14px; padding: 14px 24px; border-bottom: 1px solid #1f2a44; background: #0f1729; align-items: center; }
+      .nav .brand { font-weight: 700; color: #e6eefc; margin-right: auto; }
+      .muted { color: #a8b3c7; }
+      input, button, textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #273454; background: #0e1628; color: #e6eefc; }
+      label { display: block; margin: 10px 0 6px; }
+      button { cursor: pointer; background: #2b66ff; border-color: #2b66ff; font-weight: 700; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid #1f2a44; }
+      code { background: #0a1020; padding: 2px 6px; border-radius: 8px; border: 1px solid #1f2a44; }
+      .banner { padding: 10px 12px; border-radius: 10px; border: 1px solid #3c4f7a; background: #0c1a33; }
+      .danger { border-color: #ff6b6b; background: #2a1010; }
+    </style>
+  </head>
+  <body>
+    <div class="nav">
+      <div class="brand">VulnBank</div>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('transfer') }}">Transfer</a>
+      <a href="{{ url_for('search') }}">Search</a>
+      {% if session.get('username') %}
+        <span class="muted">Signed in as <b>{{ session.get('username') }}</b></span>
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+
+    <div class="container">
+      <div class="card banner danger">
+        <b>Training-only application.</b>
+        This app is intentionally vulnerable (SQLi/XSS/weak auth/bad validation). Do not deploy publicly.
+      </div>
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
+

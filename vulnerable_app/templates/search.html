@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Search (demo)</h2>
+    <p class="muted">
+      This page reflects a query parameter back into the HTML intentionally for reflected XSS testing.
+    </p>
+
+    <form method="get" action="{{ url_for('search') }}">
+      <label>Query</label>
+      <input name="q" placeholder="Try &lt;script&gt;alert(1)&lt;/script&gt;" value="{{ q }}" />
+      <div style="margin-top: 12px;">
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    {% if q %}
+      <div class="card">
+        <div class="muted">Results for</div>
+        {# INTENTIONAL XSS SINK: q is rendered as HTML via |safe #}
+        <div style="font-size: 18px;"><b>{{ q|safe }}</b></div>
+        <p class="muted">No real search backend in this training app.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+

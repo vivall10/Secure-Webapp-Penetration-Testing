@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Account Dashboard</h2>
+    <div class="grid">
+      <div class="card">
+        <div class="muted">Account</div>
+        <div style="font-size: 18px;"><b>{{ user.username }}</b></div>
+      </div>
+      <div class="card">
+        <div class="muted">Balance</div>
+        <div style="font-size: 18px;"><b>${{ "%.2f"|format(user.balance) }}</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Recent transactions</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>When (UTC)</th>
+          <th>From</th>
+          <th>To</th>
+          <th>Amount</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in transactions %}
+          <tr>
+            <td class="muted">{{ t["created_at"] }}</td>
+            <td>{{ t["from_user"] }}</td>
+            <td>{{ t["to_user"] }}</td>
+            <td>${{ "%.2f"|format(t["amount"]) }}</td>
+            <td class="muted">{{ t["note"] }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="muted">No transactions found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+

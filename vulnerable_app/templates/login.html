@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card">
+    <h2>Login</h2>
+    <p class="muted">Demo users are seeded on first run. Weak login logic exists by design.</p>
+
+    {% if error %}
+      <div class="card banner danger">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login') }}">
+      <label>Username</label>
+      <input name="username" placeholder="alice" autocomplete="username" />
+
+      <label>Password</label>
+      <input name="password" type="password" placeholder="alice123" autocomplete="current-password" />
+
+      <div style="margin-top: 12px;">
+        <button type="submit">Sign in</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <div><b>Testing hints</b> (for local lab use)</div>
+      <ul class="muted">
+        <li>SQLi is present in the login query.</li>
+        <li>A weak master password exists: <code>letmein</code>.</li>
+      </ul>
+    </div>
+  </div>
+{% endblock %}
+
